@@ -1,9 +1,19 @@
-## Group E - A 
+# Group E: A solution for simulation lifecycle management
 
-## Developer Documentation
+ - Françoise Blanc
+ - Román Cárdenas Rodríguez
+ - Ghida Dandan
+ - Aidan Fahlman
+ - Bruno St-Aubin
+
+# ReadMe
 
 Insert Link
 
-## User Documentation
+# Developer Documentation
+
+Insert Link
+
+# User Documentation
 
 Insert Link
