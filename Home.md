@@ -10,10 +10,8 @@
 
 Insert Link
 
-# Developer Documentation
+# Documentation
 
-Insert Link
+* [[Developer Documentation]]
 
-# User Documentation
-
-Insert Link
+* [[User Documentation]]
