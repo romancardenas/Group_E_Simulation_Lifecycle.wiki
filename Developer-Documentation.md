@@ -4,5 +4,3 @@
 * [[Software Flowchart]]
 * [[Software Dependencies]]
 * [[How to Test]]
-* [link]
-* [link]
