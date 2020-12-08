@@ -1,6 +1,6 @@
 ## Table of Contents
 
-* [link]
-* [link]
+* [[Software Dependencies]]
+* [[How to Test]]
 * [link]
 * [link]
