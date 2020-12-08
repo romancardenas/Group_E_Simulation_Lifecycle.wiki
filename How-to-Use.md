@@ -2,7 +2,10 @@
 Description
 
 ## Spatial Analysis Operations
-Description
+* Select by attributes
+* Buffer
+* Centroids
+* Closest Distance
 
 ## Run Simulation
 Description
