@@ -1,6 +1,6 @@
 ## Table of Contents
 
-* [link]
-* [link]
+* [[How to Build and Execute]]
+* [[How to Use]]
 * [link]
 * [link]
