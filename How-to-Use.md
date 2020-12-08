@@ -1,11 +1,11 @@
-# Workflow Structure & Preparation
+## Workflow Structure & Preparation
 Description
 
-# Spatial Analysis Operations
+## Spatial Analysis Operations
 Description
 
-# Run Simulation
+## Run Simulation
 Description
 
-# Prepare Visualization
+## Prepare Visualization
 Description
