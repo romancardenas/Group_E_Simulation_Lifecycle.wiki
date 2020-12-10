@@ -65,6 +65,8 @@ brew install boost
 
 # Linux Users
 
+We assume that you are using the Ubuntu distro of Linux. If you use another distro (e.g., Debian or CentOS), you may have to adapt the commands to the proper package manager (e.g., in CentOS you will use `yum` instead of `apt`).
+
 ## GNU C Compiler, Git, Make, and CMake
 
 To install these tools, open a terminal and type the following commands:
