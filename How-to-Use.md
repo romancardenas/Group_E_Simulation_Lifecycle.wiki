@@ -2,10 +2,13 @@
 Description
 
 ## Spatial Analysis Operations
-* Select by attributes
-* Buffer
-* Centroids
-* Closest Distance
+**1. Select by attributes**
+
+**2. Centroids**
+
+
+**3. Closest Distance**
+
 
 ## Building Simulation Scenario
 Description
