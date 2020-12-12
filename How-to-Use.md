@@ -1,23 +1,210 @@
-## Workflow Structure & Preparation
-Description
 
-## Spatial Analysis Operations
+# Launching the application
+
+The Simulation Lifecycle Management application is a command line application. It can be launched from a bash terminal using the following command on Windows:
+
+`./sim_lifecycle.exe "[workflow path]"`
+
+Where [workflow path] is the path to a workflow JSON file.
+
+# Preparing a workflow JSON file
+
+The following sections describes the content of workflows files that must be provided to the Simulation Lifecycle Management application. Each section of the file will be described subsequently. A complete sample of a workflow file can be found in Appendix 1.
+
+## Output
+
+A workflow file must specify an output folder where all the workflow execution results will be stored. An output folder is specified as follows:
+
+`"output" : "../data/demo_2/output"`
+
+This folder should contain the following, empty sub-folders : 
+
+[[/images/folders.PNG|folder structure image]]
+
+## Data sources
+
+The data sources sections contains all the input geospatial data sources used in the workflow. Each data source must provide a path to an existing and valid GEOJSON file ([https://en.wikipedia.org/wiki/GeoJSON](GEOJSON)). This section should be structured as follows:
+
+```
+    "data_sources": [{
+            "id": "provinces",
+            "path": "../data/demo_2/input/provinces.geojson"
+        }, {
+            "id": "provinces_vicinities",
+            "path": "../data/demo_2/input/provinces_vicinity.geojson"
+        }
+    ]
+```
+
+The "data_sources" section is an array where each item represents a single data source. A data source is structured as follows:
+
+- id : A string, contains the id used for this data source. This id is referenced in subsequent sections.
+- path : A string, contains the path to a valid GEOJSON file
+
+
+## Spatial analysis operations
+
+## Simulation
+
+## Conversion
+
+## Visualization
+
 **1. Select by attributes**
 
 **2. Centroids**
 
-
 **3. Closest Distance**
 
 
-## Building Simulation Scenario
-Description
 
-## Run Simulation
-Description
+# Appendix 1: Sample workflow JSON file
 
-## Converting Simulation Results
-Description
-
-## Prepare Visualization
-Description
+```
+{
+    "data_sources": [{  
+            "id": "provinces",  
+            "path": "../data/demo_2/input/provinces.geojson"  
+        }, {  
+            "id": "provinces_vicinities",  
+            "path": "../data/demo_2/input/provinces_vicinity.geojson"  
+        }  
+    ],  
+    "spatial_analysis": [{
+        "id": "db_centroids",
+        "operation": "centroids",
+        "parameters": {
+            "data": "provinces"
+        }
+    }, {
+        "id": "db_distance",
+        "operation": "closest_distance",
+        "parameters": {
+            "origin": "db_centroids",
+            "destination": "db_centroids"
+        }
+    },{
+        "id": "hospitals_selected",
+        "operation": "select_by_attributes",
+        "parameters": {
+            "data": "hospitals",
+            "field": "odhf_facil",
+            "value": "Hospitals"
+        }
+    }
+    ],
+    "simulation": {
+        "model_id": "2_2_agent_sir_config",
+        "default_config": {
+            "cell_type": "sir",
+            "delay": "hybrid",
+            "state": {
+                "population": 100,
+                "susceptible": 0.99,
+                "infected": 0.01,
+                "recovered": 0
+            },
+            "config": {
+                "virulence": 0.4,
+                "recovery": 0.6
+            }
+        },
+        "cells": [{
+                "source": "provinces",
+                "cell_id": "pruid",
+                "state": {
+                    "population": "PRpop_2016"
+                }
+            }
+        ],
+        "vicinities": {
+            "source": "provinces_vicinities",
+            "from": "from",
+            "to": "to",
+            "vicinity": {
+                "connectivity": "conn",
+                "mobility": "mob"
+            }
+        },
+        "config_output_path": "../data/demo_2/scratch/build_simulation_output.json",
+        "result_output_path": "../data/demo_2/scratch/run_simulation_output.txt"
+    },
+    "conversion": {
+        "fields": "[\"population\",\"susceptible\",\"infected\",\"recovered\"]",
+        "input": "../data/demo_2/scratch/",
+        "output": "../data/demo_2/output/"
+    },
+    "visualization": {
+        "output": "../data/demo_2/output/",
+        "basemap": "openstreetmap",
+		"view":	{
+			"center":	[-89, 57],
+			"zoom":	5
+		},
+        "layers": [{
+                "id": "provinces",
+                "type": "polygon",
+                "file": "../data/demo_2/input/provinces.geojson",
+                "label": "Provinces",
+                "style": "default",
+                "model": "pandemic",
+                "join": "pruid"
+            }
+        ],
+        "simulation": [{
+                "name": "recovered",
+                "layer": "provinces",
+                "fill": {
+                    "type": "quantile",
+                    "property": "recovered",
+                    "colors": ["rgba(118,42,131,0.85)", "rgba(153,112,171,0.85)", "rgba(194,165,207,0.85)", "rgba(231,212,232,0.85)", "rgba(247,247,247,0.85)", "rgba(217,240,211,0.85)", "rgba(166,219,160,0.85)", "rgba(90,174,97,0.85)", "rgba(27,120,55,0.85)"]
+                },
+                "stroke": {
+                    "type": "static",
+                    "width": 1,
+                    "color": "rgba(0,0,0,1)"
+                }
+            },{
+                "name": "population",
+                "layer": "provinces",
+                "fill": {
+                    "type": "equivalent",
+                    "property": "population",
+                    "colors": ["rgba(215,48,39,0.85)", "rgba(244,109,67,0.85)", "rgba(253,174,97,0.85)", "rgba(254,224,144,0.85)", "rgba(255,255,191,0.85)", "rgba(224,243,248,0.85)", "rgba(171,217,233,0.85)", "rgba(116,173,209,0.85)", "rgba(69,117,180,0.85)"]
+                },
+                "stroke": {
+                    "type": "static",
+                    "width": 1,
+                    "color": "rgba(0,0,0,1)"
+                }
+            }, {
+                "name": "susceptible",
+                "layer": "provinces",
+                "fill": {
+                    "type": "quantile",
+                    "property": "susceptible",
+                    "colors": ["rgba(247,252,240,0.85)", "rgba(224,243,219,0.85)", "rgba(204,235,197,0.85)", "rgba(168,221,181,0.85)", "rgba(123,204,196,0.85)", "rgba(78,179,211,0.85)", "rgba(43,140,190,0.85)", "rgba(8,104,172,0.85)", "rgba(8,64,129,0.85)"]
+                },
+                "stroke": {
+                    "type": "static",
+                    "width": 1,
+                    "color": "rgba(0,0,0,1)"
+                }
+            }, {
+                "name": "infected",
+                "layer": "provinces",
+                "fill": {
+                    "type": "quantile",
+                    "property": "infected",
+                    "colors": ["rgba(140,81,10,0.85)", "rgba(191,129,45,0.85)", "rgba(223,194,125,0.85)", "rgba(246,232,195,0.85)", "rgba(245,245,245,0.85)", "rgba(199,234,229,0.85)", "rgba(128,205,193,0.85)", "rgba(53,151,143,0.85)", "rgba(1,102,94,0.85)"]
+                },
+                "stroke": {
+                    "type": "static",
+                    "width": 1,
+                    "color": "rgba(0,0,0,1)"
+                }
+            }
+        ]
+    }
+}
+```
