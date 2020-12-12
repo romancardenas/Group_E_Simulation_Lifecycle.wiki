@@ -36,13 +36,69 @@ The data sources sections contains all the input geospatial data sources used in
     ]
 ```
 
-The "data_sources" section is an array where each item represents a single data source. A data source is structured as follows:
+The **"data_sources"** section is an array where each item represents a single data source. A data source is structured as follows:
 
-- id : A string, contains the id used for this data source. This id is referenced in subsequent sections.
-- path : A string, contains the path to a valid GEOJSON file
+- **id**: A string, contains the id used for this data source. This id is referenced in subsequent sections.
+- **path**: A string, contains the path to a valid GEOJSON file
 
 
 ## Spatial analysis operations
+
+In a Simulation Lifecycle Management workflow, model parameters are derived from the geospatial data sources through spatial analysis operations. This section contains the information required for the workflow to execute these operations. Workflows currently supports 3 types spatial analysis operations (centroids, select by attributes and closest distance). This section should be structured as follows, individual operations are described below:
+
+```
+    "spatial_analysis": [{
+            "id": "db_centroids",
+            "operation": "centroids",
+            "parameters": {
+                "data": "provinces"
+            }
+        }, {
+            "id": "db_distance",
+            "operation": "closest_distance",
+            "parameters": {
+                "origin": "db_centroids",
+                "destination": "db_centroids"
+            }
+        }, {
+            "id": "hospitals_selected",
+            "operation": "select_by_attributes",
+            "parameters": {
+                "data": "hospitals",
+                "field": "odhf_facil",
+                "value": "Hospitals"
+            }
+        }
+    ]
+```
+
+The **"spatial_analysis"** section is an array where each item represents a spatial analysis operation. Each operation must be structured as follows:
+
+- **id**: A string, contains the id of the operation. Once an operation is executed, its results are added to the data sources of the workflow. Therefore, subsequent operations can use them by providing this id as input data.
+- **operation**: A string, contains the name of the operation to execute. Valid values are: centroids, select_by_attributes or closest_distance
+- **parameters**: An object, contains the parameters to be used by the operation, see below.
+
+**Centroids**
+
+The centroids operations extracts the centroids (center of mass) of polygons. It creates and adds a new GEOJSON data source where each geospatial feature is assigned the same properties as its corresponding polygon and a point geometry containing the coordinates of the polygon centroid. Its parameters are structured as follows:
+
+- **data**: A string, contains the id of a data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Polygon geometry features.
+
+**Select by attributes**
+
+The select by attributes operation filters features through a simple attribute query. It extracts all features that have a given property equal to a given value. It can be applied to features of any geometry type. Its parameters are structured as follows:
+
+- **data**: A string, contains the id of a data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation).
+- **field**: A string, contains the name of the property to evaluate for each feature
+- **value**: A string, contains the value of the property to evaluate for each feature
+
+**Closest Distance**
+
+The closest distance operation determines the closest neighbor between an origin and a destination point geometry data sources. For each feature in the origin data, it will identify the closest neighbor in the destination source through a Euclidean distance calculation.  The result is a GEOJSON data source where each feature has a "from" property and a "to" property that correspond to the id fields of the origin and destination features respectively. Its parameters are structured as follows:
+
+- **origin**: A string, contains the id of the origin data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Point geometry features.
+- **destination**: A string, contains the id of a destination data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Point geometry features.
+
 
 ## Simulation
 
@@ -50,11 +106,6 @@ The "data_sources" section is an array where each item represents a single data 
 
 ## Visualization
 
-**1. Select by attributes**
-
-**2. Centroids**
-
-**3. Closest Distance**
 
 
 
