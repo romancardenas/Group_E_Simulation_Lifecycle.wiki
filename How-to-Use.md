@@ -220,7 +220,7 @@ This section should have the following fields:
    - **stroke**: An object, contains the parameters required to show a stroke style on geospatial features according to the simulation data. This field is optional. If not specified, the application will use a default, static style. The structure of this object is variable. It is explained below.
    - **radius**: An object, contains the parameters required to show a radius style on geospatial features according to the simulation data. This style specification is only applicable to geospatial layers with 'point' geometry. This field is optional. If not specified, the application will use a default, static style. The structure of this object is variable. It is explained below. 
 
-### Specifying styles
+## Specifying styles
 
 A style is an object used to render a geometry feature. The application currently supports either static based or variable based rendering and style variations can be applied to fill colors and point radius, depending on the type of geometry shown. Features rendered with a static style will always show the same style, regardless of the state of the model it is associated to. Features rendered with a variable based style will show a style that depends on the state of its corresponding simulation model. In this case, the distribution of values is classified into either quantiles or equivalent classes and each feature is assigned a style according to which class its state belongs. In future work, more symbol methodologies will be added to the Viewer and therefore, supported by the Simulation Lifecycle Management Application.
 
