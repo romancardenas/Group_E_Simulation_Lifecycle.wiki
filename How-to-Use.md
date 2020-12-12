@@ -1,6 +1,8 @@
 
 # Launching the application
 
+### &#x1F534;&#x1F534;&#x1F534; ROMAN PLEASE REVIEW THIS SECTION, YOU KNOW BETTER THE DIFFERENCES BETWEEN WINDOWS AND LINUX &#x1F534;&#x1F534;&#x1F534;
+
 The Simulation Lifecycle Management application is a command line application. It can be launched from a bash terminal using the following command on Windows:
 
 `./sim_lifecycle.exe "[workflow path]"`
@@ -99,8 +101,9 @@ The closest distance operation determines the closest neighbor between an origin
 - **origin**: A string, contains the id of the origin data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Point geometry features.
 - **destination**: A string, contains the id of a destination data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Point geometry features.
 
-
 ## Simulation
+
+### &#x1F534;&#x1F534;&#x1F534; ROMAN I THINK YOU'RE BETTER PLACED TO DO THIS ONE &#x1F534;&#x1F534;&#x1F534;
 
 ## Conversion
 
