@@ -284,6 +284,20 @@ This section should have the following fields:
 - **max**: An integer, indicates the size of the radius used for the last classification bucket
 - **classes**: An integer, indicates the number of classes used for the classification. Radius sizes for each classification bucket will be determined using the minimum and maximum radii specified above.
 
+# Visualizing the results
+
+1. Once the Simulation Lifecycle Management Application has finished processing the workflow, the visualization output will be available in the visualization subfolder contained in the output folder that was specified. The number of files in this folder may vary since the number of geojson files depends on the number of layers present in the **layers** section of the workflow file. Here is an example of what you may see:
+
+[[/images/viz_output.PNG|visualization output]]
+
+2. Go to the GIS DEVS WebViewer application ([https://staubibr.github.io/arslab-web/app-gis-v2/index.html](GIS_DEVSWebViewer)), you should see the following interface:
+
+[[/images/Viz_GUI.PNG|visualization GUI]]
+
+3. Drag and drop the files from the output/visualization folder onto the dashed box of the GIS DEVS WebViewer application. You should see a map appear that shows the geospatial feature layers, as configured in the **visualization** section of the workflow file. At this point, you can use this application to navigate through the simulation results, animate the map, record a video, etc.
+
+[[/images/Viz_Final.PNG|Data loaded]]
+
 # Appendix 1: Sample workflow JSON file
 
 ```
