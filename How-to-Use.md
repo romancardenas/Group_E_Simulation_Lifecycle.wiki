@@ -78,13 +78,13 @@ The **"spatial_analysis"** section is an array where each item represents a spat
 - **operation**: A string, contains the name of the operation to execute. Valid values are: centroids, select_by_attributes or closest_distance
 - **parameters**: An object, contains the parameters to be used by the operation, see below.
 
-**Centroids**
+### **Centroids**
 
 The centroids operations extracts the centroids (center of mass) of polygons. It creates and adds a new GEOJSON data source where each geospatial feature is assigned the same properties as its corresponding polygon and a point geometry containing the coordinates of the polygon centroid. Its parameters are structured as follows:
 
 - **data**: A string, contains the id of a data source. This data source must exist in the workflow (either provided as input data or the result of a previous operation) and it must contain Polygon geometry features.
 
-**Select by attributes**
+### **Select by attributes**
 
 The select by attributes operation filters features through a simple attribute query. It extracts all features that have a given property equal to a given value. It can be applied to features of any geometry type. Its parameters are structured as follows:
 
@@ -92,7 +92,7 @@ The select by attributes operation filters features through a simple attribute q
 - **field**: A string, contains the name of the property to evaluate for each feature
 - **value**: A string, contains the value of the property to evaluate for each feature
 
-**Closest Distance**
+### **Closest Distance**
 
 The closest distance operation determines the closest neighbor between an origin and a destination point geometry data sources. For each feature in the origin data, it will identify the closest neighbor in the destination source through a Euclidean distance calculation.  The result is a GEOJSON data source where each feature has a "from" property and a "to" property that correspond to the id fields of the origin and destination features respectively. Its parameters are structured as follows:
 
@@ -103,6 +103,18 @@ The closest distance operation determines the closest neighbor between an origin
 ## Simulation
 
 ## Conversion
+
+The conversion section indicates whether the simulation results output by Cadmium should be converted to the DEVS WebViewer format. This section is an object, structured as follows:
+
+```
+    "conversion": {
+        "fields": "[\"population\",\"susceptible\",\"infected\",\"recovered\"]"
+    }
+```
+
+This section should haver the following fields:
+
+- fields: A string, contains a JSON template that will be used to properly identify the output variables of the simulation model. Note that the value should be a stringified JSON object. Currently, this template must be a simple Array of strings. Eventually, this could be any object structure.
 
 ## Visualization
 
