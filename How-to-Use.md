@@ -1,9 +1,7 @@
 
 # Launching the application
 
-### &#x1F534;&#x1F534;&#x1F534; ROMAN PLEASE REVIEW THIS SECTION, YOU KNOW BETTER THE DIFFERENCES BETWEEN WINDOWS AND LINUX &#x1F534;&#x1F534;&#x1F534;
-
-The Simulation Lifecycle Management application is a command line application. It can be launched from a bash terminal using the following command on Windows:
+The Simulation Lifecycle Management application is a command-line application. It can be launched from a bash terminal using the following command on Windows:
 
 `./sim_lifecycle.exe "[workflow path]"`
 
@@ -11,23 +9,21 @@ Where [workflow path] is the path to a workflow JSON file.
 
 # Preparing a workflow JSON file
 
-The following sections describes the content of workflows files that must be provided to the Simulation Lifecycle Management application. Each section of the file will be described subsequently. A complete sample of a workflow file can be found in Appendix 1.
+The following sections describe the content of workflows files that must be provided to the Simulation Lifecycle Management application. Each section of the file will be described subsequently. A complete sample of a workflow file can be found in Appendix 1.
 
 ## Output
 
 A workflow file must specify an output folder where all the workflow execution results will be stored. An output folder is specified as follows:
 
 ```
-"output" : "../data/demo_2/output"
+"output" : "OUTPUT_DIR"
 ```
 
-where **output** is a string that contains a path to a folder that contains the following, empty sub-folders : 
-
-[[/images/folders.PNG|folder structure image]]
+where **`OUTPUT_DIR`** is a string that describes a path to a folder that will contain the outcome of the application.
 
 ## Data sources
 
-The data sources sections contains all the input geospatial data sources used in the workflow. Each data source must provide a path to an existing and valid GEOJSON file ([https://en.wikipedia.org/wiki/GeoJSON](GEOJSON)). This section should be structured as follows:
+The data sources sections contains all the input geospatial data sources used in the workflow. Each data source must provide a path to an existing and valid [GEOJSON file](https://en.wikipedia.org/wiki/GeoJSON(GEOJSON)). This section should be structured as follows:
 
 ```
     "data_sources": [{
@@ -40,7 +36,7 @@ The data sources sections contains all the input geospatial data sources used in
     ]
 ```
 
-The **"data_sources"** section is an array where each item represents a single data source. A data source is structured as follows:
+The **`"data_sources"`** section is an array where each item represents a single data source. A data source is structured as follows:
 
 - **id**: A string, contains the id used for this data source. This id is referenced in subsequent sections.
 - **path**: A string, contains the path to a valid GEOJSON file
