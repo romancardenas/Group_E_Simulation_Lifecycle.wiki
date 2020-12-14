@@ -100,7 +100,81 @@ The closest distance operation determines the closest neighbor between an origin
 
 ## Simulation
 
-### &#x1F534;&#x1F534;&#x1F534; ROMAN I THINK YOU'RE BETTER PLACED TO DO THIS ONE &#x1F534;&#x1F534;&#x1F534;
+The simulation section indicates what simulation scenario is going to be executed by Cadmium Cell-DEVS. This section is an object, structured as follows:
+
+```
+"simulation": {
+        "model_id": "2_2_agent_sir_config",
+        "default_config": {
+            "cell_type": "sir",
+            "delay": "hybrid",
+            "state": {
+                "population": 100,
+                "susceptible": 0.99,
+                "infected": 0.01,
+                "recovered": 0
+            },
+            "config": {
+                "virulence": 0.4,
+                "recovery": 0.6
+            }
+        },
+        "cells": [{
+                "source": "db_ottawa",
+                "cell_id": "dbuid",
+                "state": {
+                    "population": "id"
+                }
+            }
+        ],
+        "vicinities": {
+            "source": "vicinities_ottawa",
+            "from": "from",
+            "to": "to",
+            "vicinity": {
+                "connectivity": "conn",
+                "mobility": "mob"
+            }
+        }
+    }
+```
+
+This section should have the following fields:
+
+- **`model_id`**: ID of the Cadmium Cell-DEVS model to be used in the simulation. This ID must coincide with the name of an executable in the Cadmium Cell-DEVS models library. So far, we only support those models of the [Cadmium Cell-DEVS tutorial](https://github.com/SimulationEverywhere-Models/Cadmium-CellDEVS-Tutorial):
+    - `2_1_agent_sir`: Simple Susceptible-Infective-Recovered model. 
+    - `2_2_agent_sir_config`: Susceptible-Infective-Recovered model. Virulence and recovery rates can be modified using configuration parameters.
+    - `2_3_agent_sird`: Susceptible-Infective-Recovered-Deceased model. Virulence, recovery, and fatality rates can be modified using configuration parameters.
+    - `2_4_agent_sirds`: Susceptible-Infective-Recovered-Deceased-Recovered model. Virulence, recovery, fatality, and immunity rates can be modified using configuration parameters.
+- **`default_config`**: This JSON object specifies the default configuration of every cell in the simulation. You must specify the following parameters:
+    - `cell_type`: ID of the cell model that Cadmium must use for this cell. It depends on the selected model. So far, the models of the library only use one cell type each:
+        - `2_1_agent_sir`: set `cell_type` to `sir`.
+        - `2_2_agent_sir_config`: set `cell_type` to `sir`.
+        - `2_3_agent_sird`: set `cell_type` to `sird`.
+        - `2_4_agent_sirds`: set `cell_type` to `sirds`.
+    - `delay`: Cell delay buffer. It must be `transport`, `hybrid`, or `inertial`.
+    - `state`: default state for every cell in the scenario. It depends on the selected model. For instance, if a Cell-DEVS model uses simply a number, then the value of `state` must be a number. On the other hand, if a cell state is represented using a complex structure, the value of `state` must be an object. For the available models, you must use the following parameters:
+         - `2_1_agent_sir`: `{"population": DEFAULT_POPULATION, "susceptible": DEFAULT_SUSCEPTIBLE, "infected": DEFAULT_INFECTED, "recovered": DEFAULT_RECOVERED}`
+        - `2_2_agent_sir_config`: `{"population": DEFAULT_POPULATION, "susceptible": DEFAULT_SUSCEPTIBLE, "infected": DEFAULT_INFECTED, "recovered": DEFAULT_RECOVERED}`
+        - `2_3_agent_sird`: `{"population": DEFAULT_POPULATION, "susceptible": DEFAULT_SUSCEPTIBLE, "infected": DEFAULT_INFECTED, "recovered": DEFAULT_RECOVERED, "deceased": DEFAULT_DECEASED}`
+        - `2_4_agent_sirds`: `{"population": DEFAULT_POPULATION, "susceptible": DEFAULT_SUSCEPTIBLE, "infected": DEFAULT_INFECTED, "recovered": DEFAULT_RECOVERED, "deceased": DEFAULT_DECEASED}`
+    - `config` (optional): default configuration for every cell in the scenario. It depends on the selected model. For instance, very simple models do not need `config` field, as they don't use configuration parameters. For the available models, you must use the following parameters:
+        - `2_1_agent_sir`: Not used.
+        - `2_2_agent_sir_config`: `{"virulence": DEFAULT_VIRULENCE, "recovery": DEFAULT_RECOVERY}`
+        - `2_3_agent_sird`: `{"virulence": DEFAULT_VIRULENCE, "recovery": DEFAULT_RECOVERY, "fatality": DEFAULT_FATALITY}`
+        - `2_4_agent_sirds`: `{"virulence": DEFAULT_VIRULENCE, "recovery": DEFAULT_RECOVERY, "fatality": DEFAULT_FATALITY, "immunity": DEFAULT_IMMUNITY}`
+- **`cells`**: This field is an array of objects that map data sources with cells of the desired simulation. Each of these objects must contain the following parameters:
+    - `source`:
+    - `cell_id`:
+    - `cell_type` (optional):
+    - `delay` (optional):
+    - `state` (optional):
+    - `config`(optional):
+- **`vicinities`**: Object that maps one of the data sources with the vicinities between cells (i.e., neighborhood). The `vicinities` object must contain the following parameters:
+    - `source`:
+    - `from`:
+    - `to`:
+    - `vicinity`:
 
 ## Conversion
 
