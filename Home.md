@@ -2,6 +2,12 @@
 
 This wiki is the main source of documentation for the users and developers of the software.
 
+## Table of Contents
+* [Project Description](#project-description)
+* [Software Design](#software-design)
+* [ReadMe](#readme)
+* [Documentation](#documentation)
+
 ## Project Description
 In many domains of application, Modeling and Simulation (M&S) has shown to be useful to study real-world systems and to support decision-making through models that abstract the systems under study. M&S requires fewer resources and involves less risk than studying the system itself. It is a way to evaluate new or upgraded systems without compromising limited resources, interrupting operations, compromising safety, etc. However, building accurate models that adequately represent real-world systems is a difficult and time-consuming task that requires extensive domain knowledge and a deep understanding of the simulation method used. Because of the significant effort involved in understanding a specific domain and building the required models, the tendency in the field is to build single-use simulators.
 
