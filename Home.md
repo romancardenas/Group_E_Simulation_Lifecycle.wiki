@@ -19,7 +19,7 @@ In this project, we propose to implement a workflow-based approach for complete 
 
 [2] S. J. Taylor, A. Khan, L. K. Morse, A. Tolk, L. Yilmaz, J. Zander, and P. J. Mosterman, "Grand challenges for modeling and simulation: simulation everywhere — from cyberinfrastructure to clouds to citizens," Simulation: Transactions of the Society for Modeling and Simulation International, vol. 91, no. 7, pp. 648-665, 2015.
 
-##Software Design
+## Software Design
 
 First of all, the user must first describe the simulation workflow that he/she wants to execute. The function read_workflow reads a JSON file that contains the necessary all this information and returns a WorkFlow structure with the desired parameters. Before any further step, the software asserts that the provided workflow is valid by calling the validate_workflow function. For example, if the user wants to perform a simulation, but he/she doesn't specify any input data, the application will terminate prematurely. 
 
