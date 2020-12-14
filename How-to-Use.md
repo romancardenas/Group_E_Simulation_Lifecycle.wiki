@@ -171,10 +171,14 @@ This section should have the following fields:
     - `state` (optional): data source feature label name that contains the initial state of each cell. You only need to add this field if you want to override the default state. If the cell state is a complex structure represented by a JSON object, users must select a different feature for each state field to be overwritten. For example, if the user only wants to overwrite the population of a cell in a SIR model, he/she must describe it as follows: `"state": {"population": "FEATURE_LABEL_CONTAINING_CELL_POPULATION"}`. The rest of the state fields are inherited from the default cell state.
     - `config`(optional): data source feature label name that contains the configuration of each cell. You only need to add this field if you want to override the default configuration. If the cell configuration is a complex structure represented by a JSON object, users must select a different feature for each state field to be overwritten. For example, if the user only wants to overwrite the virulence of the pandemic on a cell in a SIR model, he/she must describe it as follows: `"config": {"virulence": "FEATURE_LABEL_CONTAINING_PANDEMIC_VIRULENCE"}`. The rest of the configuration fields are inherited from the default cell state.
 - **`vicinities`**: Object that maps one of the data sources with the vicinities between cells (i.e., neighborhood). The `vicinities` object must contain the following parameters:
-    - `source`:
-    - `from`:
-    - `to`:
-    - `vicinity`:
+    - `source`: ID of the data source that contains cells' vicinities information.
+    - `from`: data source feature label name that contains the ID of the source cell (i.e., the neighboring cell).
+    - `to`: data source feature label name that contains the ID of the destination cell (i.e., the influenced cell).
+    - `vicinity`: data source feature label name that contains the vicinity between the cells. If the vicinity is a complex structure represented by a JSON object, users must select a different feature for *EVERY* state field: in contrast with the state or the configuration of cells, there are no default parameters for vicinities, so these must be completely described in the data source. The simulation models that are currently supported have the same complex structure for the vicinity between cells. In your workflow file, it will look like `"vicinity": {"connectivity": "FEATURE_LABEL_CONTAINING_CONNECTIVITY", "mobility": "FEATURE_LABEL_CONTAINING_MOBILITY"}`
+
+*NOTE*: every cell in the simulation scenario must have at least one neighboring cell.
+*NOTE*: remember to add each cell to its own neighborhood if applies.
+*NOTE*: the software does not allow more than one vicinity between two exact cells.
 
 ## Conversion
 
