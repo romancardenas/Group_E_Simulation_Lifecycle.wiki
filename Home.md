@@ -69,4 +69,4 @@ Finally, when the user defines in the workflow that he/she wants to process the 
 
 * [Developer Documentation](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/wiki/4.-Developer-Documentation)
 
-* [[User Documentation]]
+* [User Documentation](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/wiki/3.-User-Documentation:-How-to-Use)
