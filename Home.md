@@ -1,12 +1,11 @@
 # Group E - A solution for simulation lifecycle management
 
-This wiki is the main source of documentation for the users and developers of the software.
+This wiki is the main source of documentation for the users and developers of the software. Please read the [README file](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/blob/main/README.md) which provides a brief description of the application and the instructions to build, test and execute the application.
 
 ## Table of Contents
 * [Project Description](#project-description)
 * [Software Requirements](#software-requirements)
 * [Software Design](#software-design)
-* [ReadMe](#readme)
 * [Documentation](#documentation)
 
 ## Project Description
@@ -65,11 +64,6 @@ Finally, when the user defines in the workflow that he/she wants to process the 
 
 
 ![Simulation_Lifecycle_ Flowchart](https://user-images.githubusercontent.com/71035708/101849534-d945ef80-3b25-11eb-9203-6e11df8a1328.jpg)
-
-
-## ReadMe
-
-* [readme](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/blob/main/README.md)
 
 ##  Documentation
 
