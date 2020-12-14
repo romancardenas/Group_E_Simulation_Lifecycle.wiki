@@ -164,12 +164,12 @@ This section should have the following fields:
         - `2_3_agent_sird`: `{"virulence": DEFAULT_VIRULENCE, "recovery": DEFAULT_RECOVERY, "fatality": DEFAULT_FATALITY}`
         - `2_4_agent_sirds`: `{"virulence": DEFAULT_VIRULENCE, "recovery": DEFAULT_RECOVERY, "fatality": DEFAULT_FATALITY, "immunity": DEFAULT_IMMUNITY}`
 - **`cells`**: This field is an array of objects that map data sources with cells of the desired simulation. Each of these objects must contain the following parameters:
-    - `source`:
-    - `cell_id`:
-    - `cell_type` (optional):
-    - `delay` (optional):
-    - `state` (optional):
-    - `config`(optional):
+    - `source`: ID of the data source that contains cells information.
+    - `cell_id`: data source feature label name that contains the ID of each cell. Usually, the feature with the cell ID is `"dbuid"`.
+    - `cell_type` (optional): data source feature label name that contains the cell type of each cell. You only need to add this field if you want to override the default cell type. Current supported Cell-DEVS models do not have cell type heterogeneity. Therefore, it is still not needed.
+    - `delay` (optional): data source feature label name that contains the delay buffer ID of each cell. You only need to add this field if you want to override the default delay buffer. The value of this feature must be either `"transport"`, `"hybrid"`, or `"inertial"`.
+    - `state` (optional): data source feature label name that contains the initial state of each cell. You only need to add this field if you want to override the default state. If the cell state is a complex structure represented by a JSON object, users must select a different feature for each state field to be overwritten. For example, if the user only wants to overwrite the population of a cell in a SIR model, he/she must describe it as follows: `"state": {"population": "FEATURE_LABEL_CONTAINING_CELL_POPULATION"}`. The rest of the state fields are inherited from the default cell state.
+    - `config`(optional): data source feature label name that contains the configuration of each cell. You only need to add this field if you want to override the default configuration. If the cell configuration is a complex structure represented by a JSON object, users must select a different feature for each state field to be overwritten. For example, if the user only wants to overwrite the virulence of the pandemic on a cell in a SIR model, he/she must describe it as follows: `"config": {"virulence": "FEATURE_LABEL_CONTAINING_PANDEMIC_VIRULENCE"}`. The rest of the configuration fields are inherited from the default cell state.
 - **`vicinities`**: Object that maps one of the data sources with the vicinities between cells (i.e., neighborhood). The `vicinities` object must contain the following parameters:
     - `source`:
     - `from`:
