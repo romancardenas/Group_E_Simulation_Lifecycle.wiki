@@ -176,9 +176,11 @@ This section should have the following fields:
     - `to`: data source feature label name that contains the ID of the destination cell (i.e., the influenced cell).
     - `vicinity`: data source feature label name that contains the vicinity between the cells. If the vicinity is a complex structure represented by a JSON object, users must select a different feature for *EVERY* state field: in contrast with the state or the configuration of cells, there are no default parameters for vicinities, so these must be completely described in the data source. The simulation models that are currently supported have the same complex structure for the vicinity between cells. In your workflow file, it will look like `"vicinity": {"connectivity": "FEATURE_LABEL_CONTAINING_CONNECTIVITY", "mobility": "FEATURE_LABEL_CONTAINING_MOBILITY"}`
 
-*NOTE*: every cell in the simulation scenario must have at least one neighboring cell.
-*NOTE*: remember to add each cell to its own neighborhood if applies.
-*NOTE*: the software does not allow more than one vicinity between two exact cells.
+**NOTE**: every cell in the simulation scenario must have at least one neighboring cell.
+
+**NOTE**: remember to add each cell to its own neighborhood if applies.
+
+**NOTE**: the software does not allow more than one vicinity between two exact cells.
 
 ## Conversion
 
