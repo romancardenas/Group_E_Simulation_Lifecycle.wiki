@@ -1,6 +1,6 @@
 # Group E - A solution for simulation lifecycle management
 
-This wiki is the main source of documentation for the users and developers of the software. Please read the [README file](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/blob/main/README.md) which provides a brief description of the application and the instructions to build, test and execute the application.
+This wiki is the main source of documentation for the users and developers of the software. Please read the [README file](https://github.com/romancardenas/Group_E_Simulation_Lifecycle/blob/main/README.md) which provides a brief description of the application and the instructions to build, test, and execute the application.
 
 ## Table of Contents
 * [Project Description](#project-description)
@@ -31,7 +31,7 @@ In this project, we propose to implement a workflow-based approach for complete 
 
 2. Users must be able to select the simulation model to be mapped onto data from a library of models.
 
-3. The system should be portable to any mainstream operating systems: Linux, macOS, and Windows.
+3. The system should be portable to any mainstream operating system: Linux, macOS, and Windows.
 
 4. The system will perform spatial analysis of the geospatial data provided to establish model parameters. The system must support common spatial analysis functions to establish neighbourhood and parameters:
 	1. Topological relationships (e.g. intersection, contains, within, and touches);
@@ -52,7 +52,7 @@ In this project, we propose to implement a workflow-based approach for complete 
 
 ## Software Design
 
-First of all, the user must first describe the simulation workflow that he/she wants to execute. The function read_workflow reads a JSON file that contains the necessary all this information and returns a WorkFlow structure with the desired parameters. Before any further step, the software asserts that the provided workflow is valid by calling the validate_workflow function. For example, if the user wants to perform a simulation, but he/she doesn't specify any input data, the application will terminate prematurely. 
+First of all, the user must first describe the simulation workflow that he/she wants to execute. The function read_workflow reads a JSON file that contains the necessary information and returns a WorkFlow structure with the desired parameters. Before any further step, the software asserts that the provided workflow is valid by calling the validate_workflow function. For example, if the user wants to perform a simulation, but he/she doesn't specify any input data, the application will terminate prematurely. 
 
 If the provided workflow is valid, the software will inspect it to check if the user wants to perform any spatial analysis, simulate a scenario, or create visualization files for the DEVS WebViewer. 
 
